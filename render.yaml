@@ -1,0 +1,15 @@
+services:
+  - type: cron
+    name: upsc-daily-ca
+    env: python
+    schedule: "0 0 * * *" 
+    # Runs 6:00 AM IST (00:00 UTC)
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python app.py"
+    envVars:
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: FROM_EMAIL
+        sync: false
+      - key: TO_EMAIL
+        sync: false
